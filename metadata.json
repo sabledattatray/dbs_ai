@@ -1,0 +1,6 @@
+{
+  "name": "DBS Mintek CCOS",
+  "description": "Enterprise AI-Powered Contact Center Platform & SaaS",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

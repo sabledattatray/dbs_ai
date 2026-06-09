@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #333333;
+  --color-brand-cyan: #666666;
+  --color-brand-green: #999999;
+  
+  --color-bg-dark: #000000;
+  --color-surface-dark: #111111;
+  --color-surface-light: #f5f5f5;
+  --color-bg-light: #ffffff;
+  
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+
+  --color-text-neutral: #666666;
+  --color-text-dark: #0a0a0a;
+  --color-text-light: #ffffff;
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Georgia", serif;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  :root {
+    --bg-color: var(--color-bg-light);
+    --surface-color: var(--color-surface-light);
+    --text-color: var(--color-text-dark);
+    --text-muted: var(--color-text-neutral);
+    --border-color: rgba(128,128,128,0.3);
+  }
+  
+  .dark {
+    --bg-color: var(--color-bg-dark);
+    --surface-color: var(--color-surface-dark);
+    --text-color: var(--color-text-light);
+    --text-muted: rgba(255,255,255,0.7);
+    --border-color: rgba(255,255,255,0.1);
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+}
+
+.glass {
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dark .glass {
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.glass-card {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+}
+
+.dark .glass-card {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+}
+
+.text-gradient {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  background-clip: unset;
+  color: var(--text-color);
+}
+
+.dark .text-gradient {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  background-clip: unset;
+  color: var(--text-color);
+}
+
+.blueprint-grid {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+}
+
+.dark .blueprint-grid {
+  background-image: 
+    linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+}
+
+/* Utilities to enforce Professional Polish structure */
+.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-lg, .rounded-md {
+  border-radius: 0 !important;
+}
+
+/* Keep fully rounded elements as pills or circles */
+/* Specific pills logic for Professional styling */
+div.inline-flex.items-center.rounded-full {
+  border: 1px solid currentColor !important;
+  border-radius: 20px !important;
+  background-color: transparent !important;
+  text-transform: uppercase;
+  font-size: 9px !important;
+  letter-spacing: 0.1em;
+  padding: 4px 12px !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+}
+div.inline-flex.items-center.rounded-full .w-4.h-4 {
+  display: none;
+}
+
+/* Typography Overrides */
+.font-display {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+}
+
+/* Nav links styling */
+nav a, .text-sm.font-medium, .text-xs.uppercase, 
+div.flex.items-center.gap-8 a {
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: var(--font-sans);
+}
+
+/* Generic Overrides to replace colors with monochromatic theme */
+.text-blue-500, .text-cyan-500, .text-purple-500, .text-emerald-500, .text-orange-500, .text-pink-500, .text-yellow-500, .text-red-500, .text-\[var\(--color-brand-blue\)\], .text-\[var\(--color-brand-cyan\)\], .text-\[var\(--color-brand-green\)\] {
+  color: var(--text-color) !important;
+}
+
+.bg-blue-500\/10, .bg-cyan-500\/10, .bg-purple-500\/10, .bg-emerald-500\/10, .bg-orange-500\/10, .bg-pink-500\/10, .bg-yellow-500\/10, .bg-\[var\(--color-brand-blue\)\]\/10, .bg-\[var\(--color-brand-cyan\)\]\/10, .bg-blue-500\/20 {
+  background-color: transparent !important;
+  border: 1px solid var(--border-color);
+}
+
+.bg-gradient-to-r, .bg-gradient-to-br, .bg-gradient-to-t, .bg-gradient-to-l, .bg-gradient-to-b {
+  background: transparent !important;
+}
+
+/* Fix Hero specific circles */
+.mix-blend-screen {
+  opacity: 0 !important;
+}
+
+/* Buttons */
+button, a.rounded-full {
+  font-family: var(--font-sans) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 0 !important;
+  transition: all 0.2s ease;
+}
+
+button.bg-\[var\(--text-color\)\], button.bg-gradient-to-r, button.glass-card, button.bg-blue-600, button.bg-purple-600, button.bg-emerald-500, button.bg-red-500,
+a.bg-\[var\(--text-color\)\], a.bg-gradient-to-r {
+  background-color: transparent !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+button:hover, a.bg-\[var\(--text-color\)\]:hover, a.bg-gradient-to-r:hover {
+  background-color: var(--text-color) !important;
+  color: var(--bg-color) !important;
+}
+
+/* Removing shadows */
+.shadow-lg, .shadow-xl, .shadow-2xl, .shadow-sm {
+  box-shadow: none !important;
+}
